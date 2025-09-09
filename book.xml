@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE library SYSTEM "lib.dtd">
+<library>
+  <book>
+    <bid>1</bid>
+    <title>Deadly Clues</title>
+    <author>Amrit Mukh</author>
+    <year>2025</year>
+    <price>150</price>
+    <category>Detective</category>
+  </book>
+
+  <book>
+    <bid>2</bid> <!-- Changed from 1 to 2 -->
+    <title>Moonpie Project</title>
+    <author>Anish Jha</author>
+    <year>2025</year>
+    <price>180</price>
+    <category>CyberCrime</category>
+  </book>
+
+  <book>
+    <bid>3</bid>
+    <title>Hell Queen</title>
+    <author>Faria</author>
+    <year>2023</year>
+    <price>100</price>
+    <category>Horror</category>
+  </book>
+</library>

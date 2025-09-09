@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Page Validation</title>
+  <script type="text/javascript">
+    function UnameValidation() {
+      var fname = regform.fname.value;
+      var splchar = "!@#$%^&*()+=-[]\\';,./{}|:\"<>?~";
+      if (fname.length < 6) {
+        alert("First name must have at least 6 characters.");
+        return false;
+      }
+      if (fname != "" && fname.length >= 6) {
+        for (var i = 0; i < fname.length; i++) {
+          if (splchar.indexOf(fname.charAt(i)) != -1) {
+            alert("First name should not have any special characters.");
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function pwdvalidation() {
+      var pw = regform.pwd.value;
+      var cpw = regform.cpwd.value;
+      if (pw.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return false;
+      }
+      if (pw !== cpw) {
+        alert("Passwords do not match.");
+        return false;
+      }
+      alert("Password validation has been successful.");
+      return true;
+    }
+
+    function emailvalidation() {
+      var emailid = regform.email.value;
+      var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(emailid)) {
+        alert("Invalid email address.");
+        return false;
+      }
+      alert("Email ID is valid.");
+      return true;
+    }
+
+    function phnovalidation() {
+      var ph = regform.phno.value;
+      if (ph.length === 10 && !isNaN(ph)) {
+        alert("Phone number is valid.");
+        return true;
+      } else {
+        alert("Please enter a valid phone number with 10 digits.");
+        return false;
+      }
+    }
+
+    function formValidation() {
+      if (!UnameValidation()) return false;
+      if (!pwdvalidation()) return false;
+      if (!emailvalidation()) return false;
+      if (!phnovalidation()) return false;
+      return true;
+    }
+  </script>
+</head>
+<body bgcolor="pink">
+  <center>
+    <h2 align="center">ONLINE REGISTRATION PAGE</h2><br>
+    <form name="regform" action="Login.html" method="post" onsubmit="return formValidation()">
+      <h3>
+        First name: <input type="text" maxlength="20" size="25" name="fname" onblur="UnameValidation()"><br><br>
+        Last name: <input type="text" maxlength="20" size="25" name="lname"><br><br>
+        Password: <input type="password" maxlength="20" size="25" name="pwd"><br><br>
+        Confirm Password: <input type="password" maxlength="20" size="25" name="cpwd" onblur="pwdvalidation()"><br><br>
+        Gender: <input type="radio" name="gender" value="male" /> Male
+        <input type="radio" name="gender" value="female" /> Female<br><br>
+        Email ID: <input type="text" maxlength="40" size="35" name="email" onblur="emailvalidation()"><br><br>
+        Phone number: <input type="text" maxlength="10" size="25" name="phno" onblur="phnovalidation()"><br><br>
+        <input type="submit" value="SUBMIT">
+        <input type="reset" value="RESET">
+      </h3>
+    </form>
+  </center>
+</body>
+</html>
